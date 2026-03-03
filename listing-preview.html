@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0c10" />
+  <title>Listing preview • Only Used Tesla</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" role="button" tabindex="0" id="backBtn">
+        <div class="logo" aria-hidden="true">OUT</div>
+        <div class="brandText">
+          <div class="kicker">Only Used Tesla</div>
+          <div class="brandTitle">Listing preview</div>
+        </div>
+      </div>
+      <button class="iconBtn" id="shareBtn" aria-label="Copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 8a3 3 0 1 0-2.8-4h0A3 3 0 0 0 15 8ZM6 14a3 3 0 1 0-2.8-4h0A3 3 0 0 0 6 14Zm9 10a3 3 0 1 0-2.8-4h0a3 3 0 0 0 2.8 4ZM8.5 12.5l7-4M8.5 11.5l7 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <main class="main">
+      <div class="card heroCard">
+        <div class="pill" id="pill">LIVE / ACTIVE</div>
+        <div class="listingTitle" id="title">—</div>
+        <div class="muted">This is a lightweight preview page for the UI prototype.</div>
+        <div class="statGrid" style="margin-top:14px">
+          <div class="stat">
+            <div class="statNum" id="views">—</div>
+            <div class="statLbl">views</div>
+          </div>
+          <div class="stat">
+            <div class="statNum" id="published">—</div>
+            <div class="statLbl">published</div>
+          </div>
+          <div class="stat">
+            <div class="statNum" id="expires">—</div>
+            <div class="statLbl">days left</div>
+          </div>
+        </div>
+        <button class="btn btnPrimary" id="goDash">Back to my dashboard</button>
+      </div>
+
+      <div class="spacer"></div>
+      <div class="card">
+        <div class="cardTitle">Next steps</div>
+        <div class="muted" style="margin-top:6px">
+          In production, this page would be your real public listing URL.
+        </div>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+  </div>
+
+<script>
+(() => {
+  const LS_AD = "out_ud_ad";
+  const LS_SESSION = "out_ud_session";
+  const $ = (id) => document.getElementById(id);
+  const toast = (msg) => {
+    const el = $("toast");
+    el.textContent = msg; el.hidden = false;
+    setTimeout(() => el.hidden = true, 2000);
+  };
+  const ad = JSON.parse(localStorage.getItem(LS_AD) || "null");
+  const session = JSON.parse(localStorage.getItem(LS_SESSION) || "null");
+  if (!session) location.replace("login.html");
+  if (ad) {
+    $("title").textContent = ad.title || "Your listing";
+    $("views").textContent = (ad.views || 0).toLocaleString();
+    const d = new Date(ad.publishDate);
+    $("published").textContent = d.toLocaleString(undefined,{month:"short"}) + " " + d.getDate();
+    const expiresAt = new Date(new Date(ad.publishDate).getTime() + (ad.expiryDays||30)*86400000);
+    const daysLeft = Math.max(0, Math.ceil((expiresAt - new Date())/86400000));
+    $("expires").textContent = daysLeft;
+  }
+  $("backBtn").onclick = () => history.back();
+  $("goDash").onclick = () => location.href = "index.html";
+  $("shareBtn").onclick = async () => {
+    const link = location.href;
+    try { await navigator.clipboard.writeText(link); toast("Link copied ✅"); }
+    catch { prompt("Copy link:", link); }
+  };
+})();
+</script>
+</body>
+</html>

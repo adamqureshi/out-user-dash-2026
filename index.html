@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0c10" />
+  <title>Your Dash • Only Used Tesla</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="brand" role="button" tabindex="0" id="btnHome">
+        <div class="logo" aria-hidden="true">OUT</div>
+        <div class="brandText">
+          <div class="kicker">Only Used Tesla</div>
+          <div class="brandTitle">Your Dash</div>
+        </div>
+      </div>
+      <button id="btnMenu" class="iconBtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <main class="main" id="main">
+      <section class="hero">
+        <h1 class="h1" id="greeting">Hey, welcome back 👋</h1>
+        <div class="muted" id="subGreeting">Here’s what’s going on with your listing.</div>
+
+        <div class="card heroCard">
+          <div class="row spaceBetween">
+            <div class="pill" id="statusPill">Checking…</div>
+            <div class="muted" id="expiryText">Expires in — days</div>
+          </div>
+
+          <div class="listingTitle" id="listingTitle">—</div>
+
+          <div class="statGrid">
+            <div class="stat">
+              <div class="statNum" id="viewsNum">—</div>
+              <div class="statLbl">views</div>
+            </div>
+            <div class="stat">
+              <div class="statNum" id="leadsNum">—</div>
+              <div class="statLbl">leads</div>
+            </div>
+            <div class="stat">
+              <div class="statNum" id="publishedNum">—</div>
+              <div class="statLbl">published</div>
+            </div>
+          </div>
+
+          <div class="row gap8">
+            <button class="btn btnSoft flex1" id="btnPreview">Preview ad</button>
+            <button class="btn btnSoft flex1" id="btnShare">Copy link</button>
+          </div>
+        </div>
+
+        <button class="btn btnPrimary btnHuge" id="ctaCash">
+          Get a cash offer now
+          <span class="btnSub">Fast offers from our dealer network</span>
+        </button>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2 class="h2">Boost your ad</h2>
+          <div class="muted">More eyes. More leads. Same listing.</div>
+        </div>
+
+        <div class="cardGrid">
+          <div class="card">
+            <div class="cardTop">
+              <div class="cardTitle">BUMP</div>
+              <div class="price">$25</div>
+            </div>
+            <div class="muted">Pushes your ad to the top.</div>
+            <button class="btn btnPrimary" id="buyBump">Buy BUMP</button>
+            <div class="tiny muted" id="bumpMeta"></div>
+          </div>
+
+          <div class="card">
+            <div class="cardTop">
+              <div class="cardTitle">Refresh</div>
+              <div class="price">$25</div>
+            </div>
+            <div class="muted">Updates the publish date (looks new).</div>
+            <button class="btn btnPrimary" id="buyRefresh">Buy Refresh</button>
+            <div class="tiny muted" id="refreshMeta"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2 class="h2">Add-ons</h2>
+          <div class="muted">Optional, but seriously helpful.</div>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="row spaceBetween alignStart">
+              <div>
+                <div class="cardTitle">SMS notifications</div>
+                <div class="muted">Get text alerts when a buyer messages you.</div>
+              </div>
+              <div class="price">$10</div>
+            </div>
+            <div class="row gap8 wrap">
+              <input class="input flex1" id="smsPhone" inputmode="tel" autocomplete="tel" placeholder="Mobile # for texts" />
+              <button class="btn btnPrimary" id="buySms">Enable SMS</button>
+            </div>
+            <div class="tiny muted" id="smsMeta"></div>
+            <button class="btn btnSoft" id="toggleShare" hidden>Allow buyers to text me: OFF</button>
+            <div class="finePrint">No refunds on add-ons.</div>
+          </div>
+
+          <div class="card">
+            <div class="row spaceBetween alignStart">
+              <div>
+                <div class="cardTitle">Yo‑Yo (AI helper)</div>
+                <div class="muted">Replies, price tips, and “what should I say?” in one tap.</div>
+              </div>
+              <div class="price" id="yoyoPrice">$15</div>
+            </div>
+            <button class="btn btnPrimary" id="buyYoyo">Add Yo‑Yo</button>
+            <div class="tiny muted" id="yoyoMeta"></div>
+            <div class="finePrint">No refunds on add-ons.</div>
+          </div>
+
+          <div class="card">
+            <div class="row spaceBetween alignStart">
+              <div>
+                <div class="cardTitle">Post to Facebook groups</div>
+                <div class="muted">We’ll blast your listing into relevant local groups.</div>
+              </div>
+              <div class="pill pillSoft" id="fbPill">Available</div>
+            </div>
+            <button class="btn btnSoft" id="goFb">Open Facebook posting</button>
+            <div class="tiny muted">This lives in the main menu too.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2 class="h2">Messages</h2>
+          <div class="muted">Talk to buyers right here.</div>
+        </div>
+
+        <div class="card">
+          <div class="row spaceBetween">
+            <div class="row gap8">
+              <div class="pill pillSoft" id="msgPill">—</div>
+              <div class="muted" id="msgSub">New messages show up instantly.</div>
+            </div>
+            <button class="btn btnSoft" id="openMessages">Open</button>
+          </div>
+
+          <div class="list" id="messagesPreview"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2 class="h2">Danger zone</h2>
+          <div class="muted">For when you’re totally done.</div>
+        </div>
+
+        <div class="card danger">
+          <div class="cardTitle">Delete everything</div>
+          <div class="muted">Listing, photos, chats — all gone forever.</div>
+          <button class="btn btnDanger btnHuge" id="deleteHold">
+            Press & hold to DELETE EVERYTHING
+            <span class="btnSub">This can’t be reversed.</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="spacer"></div>
+    </main>
+
+    <nav class="bottomNav" aria-label="Primary">
+      <button class="navBtn navActive" id="navDash">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+        Dash
+      </button>
+      <button class="navBtn" id="navMsgs">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a3 3 0 0 1-3 3H8l-4 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z" fill="currentColor"/></svg>
+        Messages
+        <span class="badge" id="navBadge" hidden>0</span>
+      </button>
+      <button class="navBtn" id="navSettings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm9-3.5-2.1-.7a7.6 7.6 0 0 0-.6-1.5l1.2-1.9-2-2-1.9 1.2a7.6 7.6 0 0 0-1.5-.6L12 3 11.3 5.1a7.6 7.6 0 0 0-1.5.6L7.9 4.5l-2 2 1.2 1.9a7.6 7.6 0 0 0-.6 1.5L3 12l2.1.7a7.6 7.6 0 0 0 .6 1.5L4.5 16.1l2 2 1.9-1.2a7.6 7.6 0 0 0 1.5.6L12 21l.7-2.1a7.6 7.6 0 0 0 1.5-.6l1.9 1.2 2-2-1.2-1.9c.25-.48.46-.98.6-1.5z" fill="currentColor"/></svg>
+        Settings
+      </button>
+    </nav>
+
+    <!-- Sheets / Modals -->
+    <div class="overlay" id="overlay" hidden></div>
+
+    <div class="sheet" id="sheetMenu" aria-modal="true" role="dialog" aria-label="Menu" hidden>
+      <div class="sheetHandle" aria-hidden="true"></div>
+      <div class="sheetBody">
+        <div class="sheetTitle">Quick menu</div>
+        <button class="sheetBtn" id="menuPreview">Preview my ad</button>
+        <button class="sheetBtn" id="menuShare">Copy my link</button>
+        <button class="sheetBtn" id="menuCash">Get cash offer</button>
+        <button class="sheetBtn" id="menuLogout">Log out</button>
+      </div>
+    </div>
+
+    <div class="sheet" id="sheetPurchase" aria-modal="true" role="dialog" aria-label="Purchase" hidden>
+      <div class="sheetHandle" aria-hidden="true"></div>
+      <div class="sheetBody">
+        <div class="sheetTitle" id="purchaseTitle">—</div>
+        <div class="muted" id="purchaseDesc">—</div>
+        <div class="purchaseRow">
+          <div class="priceBig" id="purchasePrice">$0</div>
+          <div class="finePrint">No refunds.</div>
+        </div>
+        <button class="btn btnPrimary btnHuge" id="purchaseConfirm">Buy now</button>
+        <button class="btn btnSoft" id="purchaseCancel">Not now</button>
+        <div class="tiny muted" id="purchaseTiny"></div>
+      </div>
+    </div>
+
+    <div class="sheet" id="sheetCash" aria-modal="true" role="dialog" aria-label="Cash offer" hidden>
+      <div class="sheetHandle" aria-hidden="true"></div>
+      <div class="sheetBody">
+        <div class="sheetTitle">Cash offer</div>
+        <div class="muted">Tell us 2 quick things. We’ll ping the dealer network.</div>
+        <div class="row gap8 wrap">
+          <input class="input flex1" id="cashZip" inputmode="numeric" autocomplete="postal-code" placeholder="ZIP code" />
+          <input class="input flex1" id="cashMiles" inputmode="numeric" placeholder="Mileage" />
+        </div>
+        <button class="btn btnPrimary btnHuge" id="cashSubmit">Get my offer</button>
+        <button class="btn btnSoft" id="cashCancel">Close</button>
+        <div class="tiny muted" id="cashTiny">We’ll text you a link to offers. (Demo UI — wire to your backend.)</div>
+      </div>
+    </div>
+
+    <div class="sheet" id="sheetMessages" aria-modal="true" role="dialog" aria-label="Messages" hidden>
+      <div class="sheetHandle" aria-hidden="true"></div>
+      <div class="sheetBody sheetBodyTall">
+        <div class="sheetTopRow">
+          <div>
+            <div class="sheetTitle">Messages</div>
+            <div class="muted" id="msgsMeta">—</div>
+          </div>
+          <button class="iconBtn" id="msgsClose" aria-label="Close messages">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <div class="split">
+          <div class="chatList" id="chatList"></div>
+
+          <div class="chatPane" id="chatPane" hidden>
+            <div class="chatHeader">
+              <button class="btn btnSoft btnSmall" id="backToList">Back</button>
+              <div class="chatHeaderText">
+                <div class="chatName" id="chatName">—</div>
+                <div class="tiny muted" id="chatHint">Reply fast — buyers go cold.</div>
+              </div>
+              <button class="btn btnSoft btnSmall" id="callLead">Call</button>
+            </div>
+            <div class="chatThread" id="chatThread" aria-live="polite"></div>
+            <div class="quickReplies" id="quickReplies"></div>
+            <div class="chatComposer">
+              <input class="input flex1" id="chatInput" placeholder="Type a message…" />
+              <button class="btn btnPrimary" id="sendMsg">Send</button>
+            </div>
+            <div class="tiny muted" id="yoyoHint" hidden>Yo‑Yo can suggest replies inside quick replies.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet" id="sheetSettings" aria-modal="true" role="dialog" aria-label="Settings" hidden>
+      <div class="sheetHandle" aria-hidden="true"></div>
+      <div class="sheetBody">
+        <div class="sheetTopRow">
+          <div>
+            <div class="sheetTitle">Settings</div>
+            <div class="muted" id="settingsMeta">—</div>
+          </div>
+          <button class="iconBtn" id="settingsClose" aria-label="Close settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="cardTitle">Account</div>
+            <div class="muted">Signed in as:</div>
+            <div class="row spaceBetween" style="margin-top:10px">
+              <div>
+                <div style="font-weight:950" id="settingsName">—</div>
+                <div class="tiny muted" id="settingsEmail">—</div>
+              </div>
+              <div class="pill pillSoft">Listing <span id="settingsListingId">—</span></div>
+            </div>
+          </div>
+
+
+          <div class="card">
+            <div class="cardTitle">Contact settings</div>
+            <div class="muted">Buyers can reach you faster when your info is right.</div>
+            <div class="row gap8 wrap">
+              <input class="input flex1" id="settingsPhone" inputmode="tel" autocomplete="tel" placeholder="Mobile #" />
+              <button class="btn btnSoft" id="savePhone">Save</button>
+            </div>
+            <div class="tiny muted" id="settingsPhoneMeta"></div>
+          </div>
+
+          <div class="card">
+            <div class="cardTitle">Listing status</div>
+            <div class="muted">Need to pause it? Done.</div>
+            <div class="row gap8">
+              <button class="btn btnSoft flex1" id="pauseListing">Pause</button>
+              <button class="btn btnPrimary flex1" id="resumeListing">Go live</button>
+            </div>
+            <div class="tiny muted" id="statusMeta"></div>
+          </div>
+
+          <div class="card">
+            <div class="cardTitle">Log out</div>
+            <div class="muted">Use this if you’re on a shared device.</div>
+            <button class="btn btnSoft" id="logout">Log out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

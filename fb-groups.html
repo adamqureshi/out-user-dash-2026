@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0c10" />
+  <title>Facebook Groups • Only Used Tesla</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" role="button" tabindex="0" id="backBtn">
+        <div class="logo" aria-hidden="true">OUT</div>
+        <div class="brandText">
+          <div class="kicker">Only Used Tesla</div>
+          <div class="brandTitle">Facebook Groups</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="card heroCard">
+        <h1 class="h1" style="margin:0 0 8px">Post to Facebook groups</h1>
+        <div class="muted">Placeholder page for this UI prototype.</div>
+        <div class="spacer"></div>
+        <div class="card" style="box-shadow:none">
+          <div class="cardTitle">Wire this to your existing flow</div>
+          <div class="muted" style="margin-top:6px">
+            You said this already exists in the main menu — this is just a deep link target from the post-sale dash.
+          </div>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btnPrimary btnHuge" onclick="location.href='index.html'">Back to dashboard</button>
+      </div>
+    </main>
+  </div>
+<script>
+  document.getElementById("backBtn").onclick = () => history.back();
+</script>
+</body>
+</html>
